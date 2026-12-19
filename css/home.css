@@ -33,13 +33,13 @@ a:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; border-
 .sig { width: 120px; height: auto; display: block; overflow: visible; margin-left: -4px; }
 .sig-ink { fill: none; stroke: var(--ink, #1A1A18); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; stroke-dashoffset: 0; }
 .sig-dot { fill: var(--ink, #1A1A18); transform-box: fill-box; transform-origin: center; }
-.ray { stroke-width: 3.6; stroke-linecap: round; fill: none; stroke-dasharray: 0.4 2; stroke-dashoffset: 0.4; opacity: 0; }
-.sig.play .sig-ink { stroke-dashoffset: 1; animation: sig-sign 2.6s cubic-bezier(.45,.05,.35,1) .3s forwards; }
-.sig.play .sig-dot { transform: scale(0); animation: sig-pop .5s cubic-bezier(.3,1.7,.5,1) 3s forwards; }
-.sig.play .ray { animation: sig-burst .55s cubic-bezier(.2,.7,.3,1) 3.12s forwards; }
+.ray { stroke-linecap: round; fill: none; stroke-dasharray: 0.45 2; stroke-dashoffset: 0.45; opacity: 0; }
+.sig.play .sig-ink { stroke-dashoffset: 1; animation: sig-sign 1.9s cubic-bezier(.45,.05,.35,1) .25s forwards; }
+.sig.play .sig-dot { transform: scale(0); animation: sig-pop .55s cubic-bezier(.3,1.8,.5,1) 2.2s forwards; }
+.sig.play .ray { animation: sig-burst .6s cubic-bezier(.15,.75,.3,1) calc(2.3s + var(--d, 0s)) forwards; }
 @keyframes sig-sign { to { stroke-dashoffset: 0; } }
-@keyframes sig-pop { 0% { transform: scale(0); } 55% { transform: scale(1.6); } 100% { transform: scale(1); } }
-@keyframes sig-burst { 0% { opacity: 1; stroke-dashoffset: 0.4; } 70% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: -0.6; } }
+@keyframes sig-pop { 0% { transform: scale(0); } 50% { transform: scale(2.3); } 100% { transform: scale(1); } }
+@keyframes sig-burst { 0% { opacity: 1; stroke-dashoffset: 0.45; } 65% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: -0.55; } }
 .who { display: flex; flex-direction: column; gap: 4px; }
 .who .name { font-size: 22px; font-weight: 500; letter-spacing: -0.01em; }
 .who .role { font-family: var(--sans); font-size: 13px; color: var(--mute); line-height: 1.5; }
