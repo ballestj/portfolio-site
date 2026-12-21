@@ -58,6 +58,33 @@ footer{max-width:900px;margin:0 auto;padding:12px 24px 40px;font-size:12px;color
 <div id="wrap"><svg id="svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An ink drawing of a corner library nook with a desk and a ginger cat"></svg><canvas id="cat3d" aria-hidden="true"></canvas><div id="card"></div></div>
 <div id="page" aria-hidden="false"><div class="sheet" role="dialog" aria-modal="true" aria-label="Book page"><div class="spine"></div><button class="close" aria-label="Close">×</button><div class="body"></div></div></div>
 <footer>Drawn in code: every line is a variable-width ink stroke (perfect-freehand, MIT), colour is laid flat and nudged off the line like a print. Cat: Siamese model from Fab, rigged and animated with Meshy.</footer>
+<script>
+/* ?debug: shows why the 3D cat did or didn't start (for phones, where there's no console) */
+if (/[?&]debug\b/.test(location.search)) {
+  const errs = [];
+  addEventListener('error', e => errs.push((e.message || 'error') + (e.filename ? ' @ ' + e.filename.split('/').pop() + ':' + e.lineno : '') + (e.target && e.target.src ? ' (failed to load ' + e.target.src + ')' : '')), true);
+  addEventListener('unhandledrejection', e => errs.push('promise: ' + (e.reason && (e.reason.message || e.reason))));
+  const ow = console.warn; console.warn = (...a) => { errs.push('warn: ' + a.map(String).join(' ')); ow.apply(console, a); };
+  setTimeout(() => {
+    let gl = 'no'; try { const c = document.createElement('canvas'); gl = c.getContext('webgl2') ? 'webgl2' : c.getContext('webgl') ? 'webgl1' : 'no'; } catch (e) { gl = 'error ' + e.message; }
+    const rows = [
+      ['3D cat running', String(!!window.CAT3D_ON)],
+      ['room ready', String(!!window.NOOK)],
+      ['import maps', String(!!(HTMLScriptElement.supports && HTMLScriptElement.supports('importmap')))],
+      ['WebGL', gl],
+      ['WebAssembly', String(typeof WebAssembly === 'object')],
+      ['reduce motion', String(matchMedia('(prefers-reduced-motion: reduce)').matches)],
+      ['screen', innerWidth + '×' + innerHeight + ' @' + devicePixelRatio],
+      ['browser', navigator.userAgent],
+      ['errors', errs.length ? errs.join(' | ') : 'none']
+    ];
+    const box = document.createElement('pre');
+    box.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#fffdf8;border:1.5px solid #222;padding:10px;font:11px/1.4 ui-monospace,monospace;white-space:pre-wrap;max-height:55vh;overflow:auto';
+    box.textContent = rows.map(r => r[0] + ': ' + r[1]).join('\n');
+    document.body.appendChild(box);
+  }, 9000);
+}
+</script>
 <script src="js/site.js"></script>
 <script src="js/content.js"></script>
 <script src="js/perfect-freehand.js"></script>

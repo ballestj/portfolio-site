@@ -66,6 +66,7 @@ html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-fam
     <button class="chip" aria-pressed="true" data-t="thought"><i style="width:9px;height:9px;border-radius:50%;background:#5A5852"></i>Thoughts</button>
     <button class="chip" aria-pressed="true" data-t="note"><i style="width:14px;height:10px;border:1.5px solid #5A5852;border-radius:2px;background:#fff"></i>Notes</button>
     <button class="chip" aria-pressed="true" data-t="work"><i style="width:14px;height:10px;border-radius:2px;background:#1A1A18"></i>Work</button>
+    <button class="chip" aria-pressed="true" data-t="post"><i style="width:13px;height:10px;border:1.5px solid #5A5852;border-radius:2px;background:#FFFBF0"></i>Writing</button>
     <button class="chip" aria-pressed="true" data-t="reading"><i style="width:4px;height:13px;border-radius:1px;background:#5A5852"></i>Reading</button>
     <button class="btn" id="recenter">Recenter</button>
   </div>
@@ -78,8 +79,8 @@ html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-fam
 <script>
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const md=t=>(window.marked&&window.DOMPurify)?DOMPurify.sanitize(marked.parse(String(t||'')),{FORBID_TAGS:['style','form','input'],FORBID_ATTR:['style']}):'<p>'+esc(t)+'</p>';
-const TYPE={thought:'Thought',note:'Note',work:'Work',reading:'Reading'};
-const STAGE={thought:'Seed',note:'Growing',work:'Evergreen',reading:'Source'};
+const TYPE={thought:'Thought',note:'Note',work:'Work',reading:'Reading',post:'Writing'};
+const STAGE={thought:'Seed',note:'Growing',work:'Evergreen',reading:'Source',post:'Published'};
 Promise.all([window.loadContent(),window.siteSettings||Promise.resolve({pages:{}})]).then(([C,ST])=>build(C.thoughts,C.library,C.writing,(ST&&ST.pages)||{}));
 function build(TH,LIB,WR,PAGES){
 const POS=[[.62,.36],[.80,.66],[.34,.30],[.36,.74],[.14,.52],[.55,.85],[.85,.25],[.2,.2]];
@@ -91,6 +92,23 @@ const N=(TH.nodes||[]).filter(n=>n&&n.id&&THEMES[n.theme]).map(n=>{const o={...n
   o.title=o.title||'(untitled)';return o});
 const byId={};N.forEach(n=>byId[n.id]=n);
 const links=(TH.links||[]).filter(l=>byId[l.from]&&byId[l.to]).map(l=>({source:l.from,target:l.to,kind:l.kind||'links to'}));
+if(PAGES.writing!==false){
+  const firstTheme=Object.keys(THEMES)[0];
+  const readingFor={};N.forEach(n=>{if(n.type==='reading'&&n.book)readingFor[n.book]=n.id});
+  const STG={seedling:'Seedling',note:'Note',essay:'Essay'};
+  posts.forEach(p=>{
+    const ths=(p.thoughts||[]).filter(id=>byId[id]);
+    const bks=(p.books||[]).map(b=>readingFor[b]).filter(Boolean);
+    const anchor=byId[ths[0]]||byId[bks[0]];
+    const d=new Date(String(p.date)+'T12:00:00');
+    const node={id:'post:'+p.slug,type:'post',th:anchor?anchor.th:firstTheme,title:p.title,
+      date:(STG[p.stage]||'Post')+(isNaN(d)?'':' · '+d.toLocaleDateString('en-US',{month:'short',year:'numeric'})),
+      body:p.summary||'',slug:p.slug};
+    N.push(node);byId[node.id]=node;
+    ths.forEach(id=>links.push({source:id,target:node.id,kind:'written up in'}));
+    bks.forEach(id=>links.push({source:id,target:node.id,kind:'written about'}));
+  });
+}
 const nb={};N.forEach(n=>nb[n.id]=new Set([n.id]));links.forEach(l=>{nb[l.source].add(l.target);nb[l.target].add(l.source)});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const svg=d3.select('#map');const W=innerWidth,H=innerHeight;svg.attr('viewBox',`0 0 ${W} ${H}`);
@@ -98,13 +116,13 @@ const root=svg.append('g');
 const hullG=root.append('g'),linkG=root.append('g'),labG=root.append('g'),nodeG=root.append('g');
 
 N.forEach(n=>{const a=THEMES[n.th].at;n.x=a[0]*W+(Math.random()-.5)*80;n.y=a[1]*H+(Math.random()-.5)*80});
-const size=n=>n.type==='work'?[176,56]:n.type==='note'?[160,48]:n.type==='reading'?[12,34]:[14,14];
+const size=n=>n.type==='work'?[176,56]:(n.type==='note'||n.type==='post')?[160,48]:n.type==='reading'?[12,34]:[14,14];
 const sim=d3.forceSimulation(N)
  .force('link',d3.forceLink(links).id(d=>d.id).distance(l=>l.kind==='bridge'?190:110).strength(l=>l.kind==='bridge'?.08:.5))
  .force('charge',d3.forceManyBody().strength(-420))
  .force('x',d3.forceX(n=>THEMES[n.th].at[0]*W).strength(.12))
  .force('y',d3.forceY(n=>THEMES[n.th].at[1]*H).strength(.12))
- .force('collide',d3.forceCollide(n=>n.type==='work'?100:n.type==='note'?92:n.type==='reading'?52:84).strength(.9));
+ .force('collide',d3.forceCollide(n=>n.type==='work'?100:(n.type==='note'||n.type==='post')?92:n.type==='reading'?52:84).strength(.9));
 
 const link=linkG.selectAll('path').data(links).join('path').attr('fill','none')
  .attr('stroke',l=>l.kind==='bridge'?'#B9B1A1':'#CFC7B8').attr('stroke-width',l=>l.kind==='bridge'?1.4:1.6)
@@ -120,6 +138,13 @@ node.each(function(n){
     const lines=wrap(n.title,24).slice(0,4);
     const t=g.append('text').attr('y',28).attr('text-anchor','middle').attr('font-family','Newsreader, Georgia, serif').attr('font-style','italic').attr('font-size',14).attr('fill','#33322E');
     lines.forEach((l,i)=>t.append('tspan').attr('x',0).attr('dy',i?17:0).text(l));
+  } else if(n.type==='post'){
+    g.append('rect').attr('x',-80).attr('y',-24).attr('width',160).attr('height',48).attr('rx',6).attr('fill','#FFFBF0').attr('stroke',c).attr('stroke-width',1.4);
+    g.append('rect').attr('x',-82).attr('y',-26).attr('width',160).attr('height',48).attr('rx',6).attr('fill','none').attr('stroke',c).attr('stroke-opacity',.35);
+    g.append('text').attr('x',-70).attr('y',4).attr('font-size',15).attr('fill',c).text('✎');
+    const lines=wrap(n.title,22).slice(0,2);const t=g.append('text').attr('x',-52).attr('y',lines.length>1?-7:-2).attr('font-family','Newsreader, Georgia, serif').attr('font-size',13).attr('fill','#1A1A18');
+    lines.forEach((l,i)=>t.append('tspan').attr('x',-52).attr('dy',i?14:0).text(l));
+    g.append('text').attr('x',-52).attr('y',lines.length>1?18:14).attr('font-family','Inter, sans-serif').attr('font-size',9).attr('fill','#8A867D').text(n.date);
   } else if(n.type==='note'){
     g.append('rect').attr('x',-80).attr('y',-24).attr('width',160).attr('height',48).attr('rx',6).attr('fill','#fff').attr('stroke','#E2DCD0');
     g.append('rect').attr('x',-80).attr('y',-24).attr('width',4).attr('height',48).attr('fill',c);
@@ -147,7 +172,7 @@ function hullPath(k){
   const pts=[];N.filter(n=>n.th===k&&visible(n)).forEach(n=>{const [w,h]=size(n);const pw=w/2+34,ph=h/2+34;pts.push([n.x-pw,n.y-ph],[n.x+pw,n.y-ph],[n.x-pw,n.y+ph+(n.type==='thought'||n.type==='reading'?44:0)],[n.x+pw,n.y+ph+(n.type==='thought'||n.type==='reading'?44:0)])});
   if(pts.length<3)return '';const hp=d3.polygonHull(pts);return hp?line(hp):'';
 }
-const shown={thought:true,note:true,work:true,reading:true};
+const shown={thought:true,note:true,work:true,reading:true,post:true};
 const visible=n=>shown[n.type];
 function tick(){
   link.attr('d',l=>{const s=l.source,t=l.target,dx=t.x-s.x,dy=t.y-s.y,dr=Math.hypot(dx,dy)*1.6;return `M${s.x},${s.y}A${dr},${dr} 0 0,1 ${t.x},${t.y}`});
@@ -188,8 +213,8 @@ function open(n,fly){
   const go=[];
   if(n.type==='reading'&&n.book&&PAGES.library!==false)go.push(['On the Library shelf','library.html']);
   if(/^(https:\/\/|[a-z0-9-]+\.html)/i.test(n.url||''))go.push(['Open the work',n.url]);
-  if(PAGES.writing!==false){if(n.post)go.push(['Read the post','writing.html#'+encodeURIComponent(n.post)]);
-    posts.filter(p=>(p.thoughts||[]).includes(n.id)&&p.slug!==n.post).forEach(p=>go.push(['✎ '+p.title,'writing.html#'+encodeURIComponent(p.slug)]));}
+  if(n.type==='post')go.push(['Read the post','writing.html#'+encodeURIComponent(n.slug)]);
+  if(PAGES.writing!==false&&n.type!=='post'){if(n.post)go.push(['Read the post','writing.html#'+encodeURIComponent(n.post)]);}
   go.forEach(([t,u])=>{const a=document.createElement('a');a.className='go';a.href=u;a.textContent=t;b.appendChild(a);b.append(' ')});
   const h3=document.createElement('h3');h3.textContent='Connected to';
   pc.append(k,h,m,st,b,h3);
