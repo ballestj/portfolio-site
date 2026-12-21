@@ -1,10 +1,9 @@
 {
-  "title": "Test test ",
+  "title": "AI Belief Updating",
   "date": "2026-12-21",
-  "stage": "essay",
+  "stage": "note",
   "draft": false,
-  "summary": "Test ",
-  "body": "Test",
+  "summary": "Will people update beliefs about AI performance symmetrically to beliefs about human belief? ",
   "thoughts": [
     "data/thoughts/w1.json"
   ]
