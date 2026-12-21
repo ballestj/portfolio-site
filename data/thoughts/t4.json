@@ -1,0 +1,21 @@
+{
+  "title": "Why the first option you see sets the bar for the rest",
+  "type": "thought",
+  "theme": "ref",
+  "date": "2025",
+  "meta": "",
+  "body": "Placeholder: write this in Pages CMS.",
+  "book": "",
+  "post": "",
+  "url": "",
+  "connects": [
+    {
+      "to": "w3",
+      "label": "grew into"
+    },
+    {
+      "to": "t1",
+      "label": "bridge"
+    }
+  ]
+}

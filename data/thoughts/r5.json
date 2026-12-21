@@ -1,0 +1,17 @@
+{
+  "title": "",
+  "type": "reading",
+  "theme": "nat",
+  "date": "",
+  "meta": "",
+  "body": "",
+  "book": "braiding-sweetgrass",
+  "post": "",
+  "url": "",
+  "connects": [
+    {
+      "to": "t6",
+      "label": "sparked"
+    }
+  ]
+}

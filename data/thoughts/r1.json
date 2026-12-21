@@ -1,0 +1,17 @@
+{
+  "title": "",
+  "type": "reading",
+  "theme": "ai",
+  "date": "",
+  "meta": "",
+  "body": "",
+  "book": "co-intelligence",
+  "post": "",
+  "url": "",
+  "connects": [
+    {
+      "to": "t1",
+      "label": "sparked"
+    }
+  ]
+}

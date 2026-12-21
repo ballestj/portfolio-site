@@ -1,0 +1,21 @@
+{
+  "title": "Demos as signals: which tasks do firms choose to show off?",
+  "type": "thought",
+  "theme": "ai",
+  "date": "Dec 2026",
+  "meta": "",
+  "body": "Placeholder: write this in Pages CMS.",
+  "book": "",
+  "post": "",
+  "url": "",
+  "connects": [
+    {
+      "to": "t3",
+      "label": "bridge"
+    },
+    {
+      "to": "w1",
+      "label": "extends"
+    }
+  ]
+}

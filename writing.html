@@ -42,6 +42,7 @@ article .body a { color: var(--ink); }
 <div class="sitebar"><a class="home" href="index.html">Jorge D. Ballestero</a><nav><a href="index.html#research">Research</a><a href="index.html#tools">Tools</a><a href="library.html" data-page-link="library">Library</a><a href="thoughts.html" data-page-link="mindmap">Mind map</a><a href="writing.html" aria-current="page" data-page-link="writing">Writing</a></nav></div>
 <main id="main"></main>
 <script src="js/site.js"></script>
+<script src="js/content.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js"></script>
 <script>
@@ -52,12 +53,8 @@ article .body a { color: var(--ink); }
   const stageTag = s => `<span class="stage s-${esc(s)}"><i></i>${esc(STAGES[s] || s || '')}</span>`;
   const fmt = d => { const t = new Date(d + 'T12:00:00'); return isNaN(t) ? esc(d) : t.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }); };
   const main = document.getElementById('main');
-  Promise.all([
-    fetch('data/writing.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => ({ posts: [] })),
-    fetch('data/thoughts.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => ({ nodes: [] })),
-    fetch('data/library.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => ({ items: [] })),
-    window.siteSettings
-  ]).then(([wr, th, lib, st]) => {
+  Promise.all([window.loadContent(), window.siteSettings]).then(([C, st]) => {
+    const wr = C.writing, th = C.thoughts, lib = C.library;
     const pages = (st && st.pages) || {};
     const posts = (wr.posts || []).filter(p => p && p.slug && !p.draft).sort((a, b) => String(b.date).localeCompare(String(a.date)));
     const nodes = {}; (th.nodes || []).forEach(n => nodes[n.id] = n);

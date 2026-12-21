@@ -1,0 +1,21 @@
+{
+  "title": "Do people generalize from one AI success the way they would from a person’s?",
+  "type": "thought",
+  "theme": "ai",
+  "date": "Nov 2026",
+  "meta": "",
+  "body": "Placeholder: write this in Pages CMS.",
+  "book": "",
+  "post": "",
+  "url": "",
+  "connects": [
+    {
+      "to": "w1",
+      "label": "grew into"
+    },
+    {
+      "to": "n1",
+      "label": "grew into"
+    }
+  ]
+}

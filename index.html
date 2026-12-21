@@ -55,13 +55,14 @@
   <main class="main">
 
     <section class="intro">
-      <h1>I study how people form <span class="hl hl--gold">beliefs</span> and make <span class="hl hl--teal">decisions</span>, and how the design of information changes <span class="hl hl--pink">both</span>.</h1>
-      <p>I am a Research Professional at the <a href="https://www.chicagobooth.edu" target="_blank" rel="noopener">University of Chicago Booth School of Business</a>, working with <a href="https://www.chicagobooth.edu/faculty/directory/u/oleg-urminsky" target="_blank" rel="noopener">Oleg Urminsky</a> and <a href="https://www.chicagobooth.edu/faculty/directory/k/erika-kirgios" target="_blank" rel="noopener">Erika Kirgios</a> on questions in behavioral economics. My current work asks how people generalize from what they see an AI system do, and I build open tools for running this kind of research.</p>
-      <p>I graduated magna cum laude from the dual BA program between Columbia University and Sciences Po Paris in 2026. My interests are in behavioral economics and behavioral industrial organization. I think about how people form beliefs, about AI and much else, and how firms and markets respond to the way people actually decide.</p>
+      <h1 data-home="headline">I study how people form <span class="hl hl--gold">beliefs</span> and make <span class="hl hl--teal">decisions</span>, and how the design of information changes <span class="hl hl--pink">both</span>.</h1>
+      <div data-home="intro"><p>I am a Research Professional at the <a href="https://www.chicagobooth.edu" target="_blank" rel="noopener">University of Chicago Booth School of Business</a>, working with <a href="https://www.chicagobooth.edu/faculty/directory/u/oleg-urminsky" target="_blank" rel="noopener">Oleg Urminsky</a> and <a href="https://www.chicagobooth.edu/faculty/directory/k/erika-kirgios" target="_blank" rel="noopener">Erika Kirgios</a> on questions in behavioral economics. My current work asks how people generalize from what they see an AI system do, and I build open tools for running this kind of research.</p>
+      <p>I graduated magna cum laude from the dual BA program between Columbia University and Sciences Po Paris in 2026. My interests are in behavioral economics and behavioral industrial organization. I think about how people form beliefs, about AI and much else, and how firms and markets respond to the way people actually decide.</p></div>
     </section>
 
     <section id="research" class="section section--research">
       <h2 class="label" style="--dot: var(--magenta)">Research</h2>
+      <div data-home="research">
 
       <article class="paper">
         <p class="meta meta--wip">Work in progress</p>
@@ -81,6 +82,7 @@
         <h3><a href="anchoring-analysis.html">Anchoring and Reference Dependence in Sequential Evaluation</a></h3>
         <p>Why does the first candidate, bid or proposal you see shape how you judge the rest? A model of early reference points in sequential screening, with an experimental design to test it.</p>
       </article>
+      </div>
     </section>
 
     <section id="tools" class="section">
@@ -94,15 +96,15 @@
           <div class="stop stop--todo"><i></i><span>Review</span></div>
           <div class="stop stop--todo"><i></i><span>Results</span></div>
         </div>
-        <span class="pill">Coming soon</span>
-        <p>I'm building open tools for running experiments with language models. The first one will be up here soon.</p>
+        <span class="pill" data-home="tools_coming_soon">Coming soon</span>
+        <p data-home="tools_text">I'm building open tools for running experiments with language models. The first one will be up here soon.</p>
       </div>
-      <p class="aside-note">Earlier projects, including a Global Preference Survey app and a news-sentiment dashboard, are on <a href="https://github.com/ballestj" target="_blank" rel="noopener">GitHub</a>.</p>
+      <p class="aside-note" data-home="tools_note">Earlier projects, including a Global Preference Survey app and a news-sentiment dashboard, are on <a href="https://github.com/ballestj" target="_blank" rel="noopener">GitHub</a>.</p>
     </section>
 
     <section id="positions" class="section">
       <h2 class="label" style="--dot: var(--cobalt)">Research positions</h2>
-      <div class="positions">
+      <div class="positions" data-home="positions">
         <span class="yr">2026 –</span>
         <span><strong>Research Professional</strong>, <i>Chicago Booth School of Business</i>. With <a href="https://www.chicagobooth.edu/faculty/directory/u/oleg-urminsky" target="_blank" rel="noopener">Oleg Urminsky</a> and <a href="https://www.chicagobooth.edu/faculty/directory/k/erika-kirgios" target="_blank" rel="noopener">Erika Kirgios</a>.</span>
         <span class="yr">2026</span>
@@ -115,7 +117,7 @@
     </section>
 
     <section id="cv" class="edu">
-      <p>BA Economics, Columbia &amp; Sciences Po Paris, 2026. Magna cum laude, Phi Beta Kappa.</p>
+      <p data-home="education">BA Economics, Columbia &amp; Sciences Po Paris, 2026. Magna cum laude, Phi Beta Kappa.</p>
       <a class="cv" href="pdf/Ballestero_CV_Jorge.pdf">Download CV (PDF)</a>
     </section>
 
@@ -137,5 +139,8 @@
 })();
 </script>
 <script src="js/site.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js"></script>
+<script src="js/home.js"></script>
 </body>
 </html>

@@ -1,0 +1,21 @@
+{
+  "title": "",
+  "type": "reading",
+  "theme": "ai",
+  "date": "",
+  "meta": "",
+  "body": "",
+  "book": "vafa-2024",
+  "post": "",
+  "url": "",
+  "connects": [
+    {
+      "to": "t1",
+      "label": "sparked"
+    },
+    {
+      "to": "w1",
+      "label": "builds on"
+    }
+  ]
+}

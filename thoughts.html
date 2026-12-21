@@ -70,17 +70,13 @@ html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-fam
 <aside id="panel" aria-live="polite"><button class="x" id="close" aria-label="Close">×</button><div id="pc"></div></aside>
 
 <script src="js/site.js"></script>
+<script src="js/content.js"></script>
 <script>
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const md=t=>(window.marked&&window.DOMPurify)?DOMPurify.sanitize(marked.parse(String(t||'')),{FORBID_TAGS:['style','form','input'],FORBID_ATTR:['style']}):'<p>'+esc(t)+'</p>';
 const TYPE={thought:'Thought',note:'Note',work:'Work',reading:'Reading'};
 const STAGE={thought:'Seed',note:'Growing',work:'Evergreen',reading:'Source'};
-Promise.all([
- fetch('data/thoughts.json',{cache:'no-cache'}).then(r=>r.json()),
- fetch('data/library.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({items:[]})),
- fetch('data/writing.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({posts:[]})),
- window.siteSettings||Promise.resolve({pages:{}})
-]).then(([TH,LIB,WR,ST])=>build(TH,LIB,WR,(ST&&ST.pages)||{}));
+Promise.all([window.loadContent(),window.siteSettings||Promise.resolve({pages:{}})]).then(([C,ST])=>build(C.thoughts,C.library,C.writing,(ST&&ST.pages)||{}));
 function build(TH,LIB,WR,PAGES){
 const POS=[[.62,.36],[.80,.66],[.34,.30],[.36,.74],[.14,.52],[.55,.85],[.85,.25],[.2,.2]];
 const THEMES={};(TH.themes||[]).forEach((t,i)=>THEMES[t.id]={name:t.name,c:t.color||'#5A5852',at:POS[i%POS.length]});

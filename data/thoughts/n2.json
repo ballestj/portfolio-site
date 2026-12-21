@@ -1,0 +1,21 @@
+{
+  "title": "Reading behavioral IO, week one",
+  "type": "note",
+  "theme": "io",
+  "date": "Dec 2026",
+  "meta": "",
+  "body": "Placeholder: write this in Pages CMS.",
+  "book": "",
+  "post": "",
+  "url": "",
+  "connects": [
+    {
+      "to": "r3",
+      "label": "about"
+    },
+    {
+      "to": "t3",
+      "label": "asks"
+    }
+  ]
+}

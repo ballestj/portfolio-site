@@ -124,3 +124,6 @@ a:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; border-
   .sig.play .sig-dot { transform: none; }
   a { transition: none; }
 }
+
+/* wrappers that hold editable content (js/home.js) stay out of the layout */
+div[data-home="intro"], div[data-home="research"] { display: contents; }

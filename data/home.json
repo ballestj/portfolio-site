@@ -1,0 +1,65 @@
+{
+  "headline": "I study how people form ==beliefs== and make ==decisions==, and how the design of information changes ==both==.",
+  "intro": "I am a Research Professional at the [University of Chicago Booth School of Business](https://www.chicagobooth.edu), working with [Oleg Urminsky](https://www.chicagobooth.edu/faculty/directory/u/oleg-urminsky) and [Erika Kirgios](https://www.chicagobooth.edu/faculty/directory/k/erika-kirgios) on questions in behavioral economics. My current work asks how people generalize from what they see an AI system do, and I build open tools for running this kind of research.\n\nI graduated magna cum laude from the dual BA program between Columbia University and Sciences Po Paris in 2026. My interests are in behavioral economics and behavioral industrial organization. I think about how people form beliefs, about AI and much else, and how firms and markets respond to the way people actually decide.",
+  "research": [
+    {
+      "label": "Work in progress",
+      "in_progress": true,
+      "title": "Beliefs and Generalization in the Evaluation of AI",
+      "url": "",
+      "summary": "Online experiments on the beliefs people form about AI systems.",
+      "links": []
+    },
+    {
+      "label": "Senior thesis · Columbia University, 2026",
+      "in_progress": false,
+      "title": "Climate Vulnerability and Sovereign Debt Accumulation in Small Island Developing States",
+      "url": "climate-sids-debt.html",
+      "summary": "Do the most climate-exposed island states end up carrying more debt? Across 27 of them, 2000–2023, a one-unit rise in ND-GAIN vulnerability goes with roughly 105 percentage points more debt in the long run. Panel cointegration and VECM, with breaks at 2008, 2014–16 and COVID-19.",
+      "links": [
+        {
+          "label": "Paper (PDF)",
+          "url": "pdf/Ballestero_Climate_Spreads.pdf"
+        },
+        {
+          "label": "Slides",
+          "url": "pdf/Ballestero_Climate_Spreads_Pres.pdf"
+        }
+      ]
+    },
+    {
+      "label": "Theory note · Columbia University, 2025",
+      "in_progress": false,
+      "title": "Anchoring and Reference Dependence in Sequential Evaluation",
+      "url": "anchoring-analysis.html",
+      "summary": "Why does the first candidate, bid or proposal you see shape how you judge the rest? A model of early reference points in sequential screening, with an experimental design to test it.",
+      "links": []
+    }
+  ],
+  "tools_coming_soon": true,
+  "tools_text": "I'm building open tools for running experiments with language models. The first one will be up here soon.",
+  "tools_note": "Earlier projects, including a Global Preference Survey app and a news-sentiment dashboard, are on [GitHub](https://github.com/ballestj).",
+  "positions": [
+    {
+      "years": "2026 –",
+      "role": "Research Professional",
+      "text": "*Chicago Booth School of Business*. With [Oleg Urminsky](https://www.chicagobooth.edu/faculty/directory/u/oleg-urminsky) and [Erika Kirgios](https://www.chicagobooth.edu/faculty/directory/k/erika-kirgios)."
+    },
+    {
+      "years": "2026",
+      "role": "Research Assistant",
+      "text": "to [Jeffrey Sachs](https://www.jeffsachs.org), *Columbia University*. Climate macroeconomics for small-island policymakers."
+    },
+    {
+      "years": "2026",
+      "role": "Research Assistant",
+      "text": "to [Ankit Bhutani](https://econ.columbia.edu/econpeople/ankit-bhutani/), *Columbia University*. IPOs, information environment and the cost of capital."
+    },
+    {
+      "years": "2025",
+      "role": "Research Assistant",
+      "text": "to [Ricardo Pommer Muñoz](https://pommermunoz.io), *Columbia University*. Experiments on decisions under uncertainty."
+    }
+  ],
+  "education": "BA Economics, Columbia & Sciences Po Paris, 2026. Magna cum laude, Phi Beta Kappa."
+}

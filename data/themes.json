@@ -1,0 +1,29 @@
+{
+  "themes": [
+    {
+      "id": "ai",
+      "name": "Beliefs about AI",
+      "color": "#0F6E77"
+    },
+    {
+      "id": "io",
+      "name": "Behavioral IO",
+      "color": "#2F4BB5"
+    },
+    {
+      "id": "ref",
+      "name": "Reference points",
+      "color": "#C2185B"
+    },
+    {
+      "id": "clim",
+      "name": "Climate & development",
+      "color": "#B57F00"
+    },
+    {
+      "id": "nat",
+      "name": "Nature & reciprocity",
+      "color": "#5E7F6A"
+    }
+  ]
+}

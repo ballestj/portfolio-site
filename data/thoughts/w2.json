@@ -1,0 +1,17 @@
+{
+  "title": "Open tools for experiments with language models",
+  "type": "work",
+  "theme": "ai",
+  "date": "",
+  "meta": "Coming soon",
+  "body": "Placeholder: write this in Pages CMS.",
+  "book": "",
+  "post": "",
+  "url": "index.html#tools",
+  "connects": [
+    {
+      "to": "w1",
+      "label": "supports"
+    }
+  ]
+}

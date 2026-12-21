@@ -827,7 +827,7 @@ function buildHits() {
   o += `<path data-cat="1" d=""/>`;
   H.innerHTML = o;
   cat.hit = H.querySelector('[data-cat]');
-  drawCat();
+  if (!window.CAT3D_ON) drawCat();
   const pick = (target) => target.dataset.cat ? cat : (target.dataset.i !== undefined ? items[+target.dataset.i] : null);
   H.addEventListener('pointerover', e => { const it = pick(e.target); if (it) setActive(it, e); });
   H.addEventListener('pointermove', e => { if (active) placeCard(e); });
@@ -872,12 +872,9 @@ function init() {
     },
     onCat3DReady() { cat.g.innerHTML = ''; }
   };
+  dispatchEvent(new Event('nook-ready'));
   document.getElementById('growth').addEventListener('change', e => { showGrowth = e.target.checked; items.forEach(renderItem); });
   kick();
 }
-Promise.all([
-  fetch('data/library.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => ({ items: [] })),
-  fetch('data/thoughts.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => null),
-  fetch('data/writing.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => null),
-  window.siteSettings || Promise.resolve({ pages: {} })
-]).then(([lib, th, wr, st]) => { ENTRIES = toEntries(lib.items || []); THOUGHTS = th; WRITING = wr; SETTINGS = st || { pages: {} }; SETTINGS.pages = SETTINGS.pages || {}; init(); });
+Promise.all([window.loadContent(), window.siteSettings || Promise.resolve({ pages: {} })])
+  .then(([C, st]) => { ENTRIES = toEntries(C.library.items || []); THOUGHTS = C.thoughts; WRITING = C.writing; SETTINGS = st || { pages: {} }; SETTINGS.pages = SETTINGS.pages || {}; init(); });

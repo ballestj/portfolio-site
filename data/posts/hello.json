@@ -1,0 +1,14 @@
+{
+  "title": "An example post",
+  "date": "2026-12-20",
+  "stage": "seedling",
+  "draft": true,
+  "summary": "This is an example. It stays hidden while Draft is on.",
+  "body": "Write here. **Bold**, *italics*, links and lists all work.\n\nA second paragraph.",
+  "thoughts": [
+    "t1"
+  ],
+  "books": [
+    "co-intelligence"
+  ]
+}

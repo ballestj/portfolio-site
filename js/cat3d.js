@@ -5,7 +5,8 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
-const N = window.NOOK;
+// the room is drawn only after its data loads, so wait for it
+const N = window.NOOK || await new Promise(r => addEventListener('nook-ready', () => r(window.NOOK), { once: true }));
 const wrap = document.getElementById('wrap'), svg = document.getElementById('svg');
 const canvas = document.getElementById('cat3d');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
