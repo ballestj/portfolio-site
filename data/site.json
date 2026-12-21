@@ -1,7 +1,7 @@
 {
   "pages": {
     "library": true,
-    "mindmap": false,
-    "writing": false
+    "mindmap": true,
+    "writing": true
   }
 }
