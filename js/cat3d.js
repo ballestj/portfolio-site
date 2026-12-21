@@ -236,11 +236,20 @@ async function faceAlong(info, towardWall) {
   const dir = along.multiplyScalar(Math.cos(towardWall)).add(inward.multiplyScalar(Math.sin(towardWall)));
   await turnTo(Math.atan2(dir.x, dir.z), 480);
 }
-async function walkTo(p, speed = 0.85) {
+const WALK_RATE = 0.8, STRIDE_SPEED = 1.0;   // the walk clip's planted feet slide back ~1.0 units/s at full rate
+async function walkTo(p) {
   const p0 = C.root.position.clone(), d = p0.distanceTo(p); if (d < 0.05) return;
   await turnTo(yawTo(p0, p), 450);
-  const a = play('walk', 0.4); if (a) a.timeScale = 0.8;
-  await tween(d / speed * 1000, k => C.root.position.copy(p0.clone().lerp(p, easeIO(k))));
+  const a = play('walk', 0.4);
+  // body speed matches the stride so the paws stay planted: a short ease in and out, steady pace between,
+  // and the legs slow with the body during the ramps
+  const vel = STRIDE_SPEED * WALK_RATE, r = Math.min(0.35, d / vel), tc = Math.max(0, (d - vel * r) / vel), T = 2 * r + tc;
+  await tween(T * 1000, k => {
+    const t = k * T;
+    const s = t < r ? vel * t * t / (2 * r) : t < r + tc ? vel * r / 2 + vel * (t - r) : d - vel * (T - t) * (T - t) / (2 * r);
+    C.root.position.copy(p0.clone().lerp(p, Math.min(1, s / d)));
+    if (a) a.timeScale = WALK_RATE * Math.max(0.2, Math.min(1, t / r, (T - t) / r));
+  });
   play('idle', 0.5); await wait(300);
 }
 async function reachUp(it, sit) {
