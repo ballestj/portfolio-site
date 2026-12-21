@@ -16,6 +16,7 @@ h1 em{color:var(--teal)}
 .sub{font-size:13px;color:var(--mute);margin-top:6px}
 .ctl{font-size:13px;color:var(--mute);display:flex;gap:14px;align-items:center}
 .ctl label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.ctl a.log{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
 #wrap{position:relative;max-width:900px;margin:8px auto 0}
 svg{display:block;width:100%;height:auto;background:#fff;border-radius:6px}
 #hit path{fill:transparent;cursor:pointer}
@@ -54,7 +55,7 @@ footer{max-width:900px;margin:0 auto;padding:12px 24px 40px;font-size:12px;color
   </head><body data-page="library">
 <div class="sitebar"><a class="home" href="index.html">Jorge D. Ballestero</a><nav><a href="index.html#research">Research</a><a href="index.html#tools">Tools</a><a href="library.html" aria-current="page" data-page-link="library">Library</a><a href="thoughts.html" data-page-link="mindmap">Mind map</a><a href="writing.html" data-page-link="writing">Writing</a></nav></div>
 <header><div><h1>The <em>library</em></h1><div class="sub">Hover a book to pull it off the shelf; click and the cat fetches it. The desk is this month. <span id="count"></span></div></div>
-<div class="ctl"><label><input type="checkbox" id="growth"> Only books with notes</label></div></header>
+<div class="ctl"><label><input type="checkbox" id="growth"> Only books with notes</label><a class="log" href="reading.html">Reading log →</a></div></header>
 <div id="wrap"><svg id="svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An ink drawing of a corner library nook with a desk and a ginger cat"></svg><canvas id="cat3d" aria-hidden="true"></canvas><div id="card"></div></div>
 <div id="page" aria-hidden="false"><div class="sheet" role="dialog" aria-modal="true" aria-label="Book page"><div class="spine"></div><button class="close" aria-label="Close">×</button><div class="body"></div></div></div>
 <footer>Drawn in code: every line is a variable-width ink stroke (perfect-freehand, MIT), colour is laid flat and nudged off the line like a print. Cat: Siamese model from Fab, rigged and animated with Meshy.</footer>

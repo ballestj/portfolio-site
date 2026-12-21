@@ -222,7 +222,7 @@ function shelfInfo(it) {
   return { W, s, tall, tops, k, support, tc, cs, depthFor, floor: support === 0 };
 }
 function spinePoint(it, low) {
-  const c = V(it.rest).add(V(it.dir).multiplyScalar(it.dist * it.out + it.box.h[1]));
+  const c = V(it.rest).add(V(it.dir).multiplyScalar(it.dist * it.out + (it.touchOff != null ? it.touchOff : it.box.h[1])));
   if (low) c.y -= it.box.h[2] * 0.5;                            // reaching up from below: the lower part of the spine
   return c;
 }
@@ -256,15 +256,27 @@ C.route = [];
 C.fetch = async function (it) {
   C.busy = true; C.state = 'out'; C.route = [];
   play('idle', 0.9); await wait(900);                           // wake slowly
+  if (it.isFolder && it.drawer.cat.floor) {                    // a lower drawer: down to the floor beside it, then reach
+    const dc = it.drawer.cat;
+    C.route.push({ walk: HOME.clone() });
+    if (dc.via) { await walkTo(V(dc.via)); C.route.push({ walk: V(dc.via) }); }
+    await walkTo(V(dc.desk));
+    await jump(V(dc.floor), { then: 'idle' }); C.route.push({ hop: V(dc.desk) });
+    await turnTo(yawTo(C.root.position, V(it.rest)), 420);
+    await reachUp(it, dc.sit);
+    return;
+  }
   if (!it.layer.startsWith('wall')) {                           // something on the desk: pad over and paw it
-    const t = V(it.rest), spot = it.isFolder ? new THREE.Vector3(1.2, DESK_Y, t.z)        // a folder: sit at the desk edge above the drawer
+    const t = V(it.rest), d = it.isFolder ? it.drawer : null;
+    const spot = it.catSpot ? V(it.catSpot) : d ? (d.cab === 'L' ? new THREE.Vector3(1.2, DESK_Y, t.z) : new THREE.Vector3(t.x, DESK_Y, 1.2))   // a top drawer: sit at the desk edge above it
       : new THREE.Vector3(t.x, DESK_Y, t.z).add(new THREE.Vector3(-0.6, 0, 0.4));
+    C.route = [{ walk: HOME.clone() }];
+    if (spot.z > 1.6 && spot.x < 1.6) { const via = new THREE.Vector3(1.15, DESK_Y, 1.15); await walkTo(via); C.route.push({ walk: via }); }   // round the desk's corner, not across the gap
     await walkTo(spot); await turnTo(yawTo(C.root.position, t), 420);
     play('sitPaw', 0.6, { at: 4.4, timeScale: 0 }); await wait(650);
     C.ik.side = raisedPaw(); C.ik.target = spinePoint(it, false);
     await tween(650, k => { C.ik.w = easeIO(k); C.ik.target = spinePoint(it, false); });
     N.tapBook(it); await wait(260);
-    C.route = [{ walk: HOME.clone() }];
     return;
   }
   const info = shelfInfo(it), W = info.W;
