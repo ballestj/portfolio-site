@@ -1,7 +1,150 @@
-# Pages CMS (https://app.pagescms.org): forms for the site's content.
-# Every save is a commit to this repository; GitHub Pages republishes the site a minute later.
+# Pages CMS (https://app.pagescms.org). Every save is a commit; the site updates about a minute later.
 
 content:
+  - name: library
+    label: Library
+    type: collection
+    path: data/books
+    format: json
+    filename: "{primary}.json"
+    view:
+      fields: [title, status]
+      primary: title
+      sort: [title]
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: by, label: "Author(s)", type: string }
+      - { name: year, label: Year, type: number }
+      - name: kind
+        label: Book or paper
+        type: select
+        default: book
+        options:
+          values: [book, paper]
+      - name: status
+        label: Status
+        type: select
+        default: reading
+        options:
+          values: [reading, finished, next]
+      - { name: finished, label: "Month finished (e.g. 2026-12)", type: string }
+      - { name: note, label: "One line (shows on hover)", type: string }
+      - { name: notes, label: Notes, type: rich-text }
+      - { name: link, label: "Link (optional)", type: string }
+
+  - name: posts
+    label: Writing
+    type: collection
+    path: data/posts
+    format: json
+    filename: "{primary}.json"
+    view:
+      fields: [title, stage, draft]
+      primary: title
+      sort: [date, title]
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date }
+      - name: stage
+        label: Stage
+        type: select
+        default: seedling
+        options:
+          values: [seedling, note, essay]
+      - { name: draft, label: "Draft (hidden while on)", type: boolean, default: true }
+      - { name: summary, label: One-line summary, type: string }
+      - { name: body, label: Text, type: rich-text }
+      - name: thoughts
+        label: Builds on (mind map)
+        type: reference
+        list: true
+        options: { collection: thoughts, search: title, value: "{path}", label: "{title}" }
+      - name: books
+        label: About (library)
+        type: reference
+        list: true
+        options: { collection: library, search: title, value: "{path}", label: "{title}" }
+
+  - name: thoughts
+    label: Mind map
+    type: collection
+    path: data/thoughts
+    format: json
+    filename: "{primary}.json"
+    view:
+      fields: [title, type]
+      primary: title
+      sort: [title]
+    fields:
+      - { name: title, label: "Title (leave empty for reading: it comes from the book)", type: string }
+      - name: type
+        label: Type
+        type: select
+        default: thought
+        options:
+          values: [thought, note, work, reading]
+      - name: theme
+        label: Theme
+        type: select
+        options:
+          values: [ai, io, ref, clim, nat]
+      - { name: date, label: "Date (e.g. Dec 2026)", type: string }
+      - { name: body, label: Text, type: rich-text }
+      - name: book
+        label: Book (reading only)
+        type: reference
+        options: { collection: library, search: title, value: "{path}", label: "{title}" }
+      - name: connects
+        label: Connects to
+        type: object
+        list: true
+        fields:
+          - name: to
+            label: Thought
+            type: reference
+            options: { collection: thoughts, search: title, value: "{path}", label: "{title}" }
+          - { name: label, label: "How (e.g. grew into, sparked)", type: string }
+      - { name: meta, label: "Subtitle (work only)", type: string }
+      - { name: url, label: "Link (work only)", type: string }
+      - { name: post, label: "Post it grew into (optional)", type: string }
+
+  - name: home
+    label: Homepage
+    type: file
+    path: data/home.json
+    fields:
+      - { name: headline, label: "Headline (wrap words in ==double equals== to highlight them)", type: string }
+      - { name: intro, label: Introduction, type: rich-text }
+      - name: research
+        label: Research
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: label, label: "Label (e.g. Work in progress)", type: string }
+          - { name: in_progress, label: In progress, type: boolean }
+          - { name: url, label: "Link (optional)", type: string }
+          - { name: summary, label: Summary, type: text }
+          - name: links
+            label: Extra links
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Label, type: string }
+              - { name: url, label: Link, type: string }
+      - { name: tools_coming_soon, label: "Tools: show 'Coming soon'", type: boolean }
+      - { name: tools_text, label: Tools text, type: text }
+      - { name: tools_note, label: Tools footnote, type: text }
+      - name: positions
+        label: Positions
+        type: object
+        list: true
+        fields:
+          - { name: role, label: Role, type: string }
+          - { name: years, label: Years, type: string }
+          - { name: text, label: "Details (links in [text](https://…) form)", type: text }
+      - { name: education, label: Education line, type: string }
+
   - name: site
     label: Site settings
     type: file
@@ -15,96 +158,16 @@ content:
           - { name: mindmap, label: Show the Mind map, type: boolean }
           - { name: writing, label: Show Writing, type: boolean }
 
-  - name: library
-    label: Library
+  - name: themes
+    label: Mind map themes
     type: file
-    path: data/library.json
-    fields:
-      - name: items
-        label: Books and papers
-        type: object
-        list: true
-        fields:
-          - { name: id, label: "ID (short, no spaces, never change it once set, e.g. braiding-sweetgrass)", type: string, required: true }
-          - { name: title, label: Title, type: string, required: true }
-          - { name: by, label: "Author(s)", type: string }
-          - { name: year, label: Year, type: number }
-          - name: kind
-            label: Book or paper
-            type: select
-            options:
-              values: [book, paper]
-          - name: status
-            label: Status
-            type: select
-            options:
-              values: [reading, finished, next]
-          - { name: finished, label: "Month finished (YYYY-MM, e.g. 2026-12)", type: string }
-          - { name: note, label: "One-line note (shows on hover)", type: string }
-          - { name: notes, label: Longer notes, type: rich-text }
-          - { name: link, label: "Link (https://…)", type: string }
-
-  - name: thoughts
-    label: Mind map
-    type: file
-    path: data/thoughts.json
+    path: data/themes.json
     fields:
       - name: themes
         label: Themes
         type: object
         list: true
         fields:
-          - { name: id, label: "ID (short, e.g. ai)", type: string, required: true }
+          - { name: id, label: "Short ID (used by thoughts)", type: string }
           - { name: name, label: Name, type: string }
-          - { name: color, label: "Colour (hex, e.g. #0F6E77)", type: string }
-      - name: nodes
-        label: Thoughts, notes, work and reading
-        type: object
-        list: true
-        fields:
-          - { name: id, label: "ID (short, e.g. t7)", type: string, required: true }
-          - name: type
-            label: Type
-            type: select
-            options:
-              values: [thought, note, work, reading]
-          - { name: theme, label: Theme ID, type: string }
-          - { name: title, label: "Title (leave empty for reading: it comes from the Library)", type: string }
-          - { name: date, label: "Date (e.g. Dec 2026)", type: string }
-          - { name: meta, label: "Subtitle (work only, e.g. Work in progress)", type: string }
-          - { name: body, label: Text, type: rich-text }
-          - { name: book, label: "Library ID (reading only)", type: string }
-          - { name: post, label: "Writing slug this grew into (optional)", type: string }
-          - { name: url, label: "Link (work only: a page on the site or https://…)", type: string }
-      - name: links
-        label: Connections
-        type: object
-        list: true
-        fields:
-          - { name: from, label: From ID, type: string }
-          - { name: to, label: To ID, type: string }
-          - { name: kind, label: "Label (e.g. grew into, sparked, bridge)", type: string }
-
-  - name: writing
-    label: Writing
-    type: file
-    path: data/writing.json
-    fields:
-      - name: posts
-        label: Posts
-        type: object
-        list: true
-        fields:
-          - { name: title, label: Title, type: string, required: true }
-          - { name: slug, label: "Slug (the web address, e.g. first-post; never change it once published)", type: string, required: true }
-          - { name: date, label: Date, type: date }
-          - name: stage
-            label: Stage
-            type: select
-            options:
-              values: [seedling, note, essay]
-          - { name: draft, label: "Draft (hidden while on)", type: boolean }
-          - { name: summary, label: "One-line summary", type: string }
-          - { name: body, label: Text, type: rich-text }
-          - { name: thoughts, label: "Mind map IDs it builds on", type: string, list: true }
-          - { name: books, label: "Library IDs it's about", type: string, list: true }
+          - { name: color, label: "Colour (e.g. #0F6E77)", type: string }
