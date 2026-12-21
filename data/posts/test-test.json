@@ -1,0 +1,11 @@
+{
+  "title": "Test test ",
+  "date": "2026-12-21",
+  "stage": "essay",
+  "draft": true,
+  "summary": "Test ",
+  "body": "Test",
+  "thoughts": [
+    "data/thoughts/w1.json"
+  ]
+}
