@@ -257,7 +257,8 @@ C.fetch = async function (it) {
   C.busy = true; C.state = 'out'; C.route = [];
   play('idle', 0.9); await wait(900);                           // wake slowly
   if (!it.layer.startsWith('wall')) {                           // something on the desk: pad over and paw it
-    const t = V(it.rest), spot = new THREE.Vector3(t.x, DESK_Y, t.z).add(new THREE.Vector3(-0.6, 0, 0.4));
+    const t = V(it.rest), spot = it.isFolder ? new THREE.Vector3(1.2, DESK_Y, t.z)        // a folder: sit at the desk edge above the drawer
+      : new THREE.Vector3(t.x, DESK_Y, t.z).add(new THREE.Vector3(-0.6, 0, 0.4));
     await walkTo(spot); await turnTo(yawTo(C.root.position, t), 420);
     play('sitPaw', 0.6, { at: 4.4, timeScale: 0 }); await wait(650);
     C.ik.side = raisedPaw(); C.ik.target = spinePoint(it, false);

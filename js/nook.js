@@ -200,7 +200,7 @@ function toEntries(items) {
   const out = items.filter(it => it && it.title).map(it => ({ ...it, statusLabel: label(it) }));
   const deskRank = it => it.status === 'reading' ? 0 : (it.status === 'finished' && it.finished === ym) ? 1 : it.status === 'next' ? 2 : 9;
   const deskBooks = out.filter(it => it.kind !== 'paper' && deskRank(it) < 9).sort((a, b) => deskRank(a) - deskRank(b)).slice(0, 3);
-  const papers = out.filter(it => it.kind === 'paper' && (it.status === 'reading' || it.status === 'next')).sort((a, b) => deskRank(a) - deskRank(b)).slice(0, 6);
+  const papers = out.filter(it => it.kind === 'paper').sort((a, b) => deskRank(a) - deskRank(b)).slice(0, 12);   // every paper lives in the drawer
   out.forEach(it => { it.where = deskBooks.includes(it) ? 'desk' : papers.includes(it) ? 'paper' : 'shelf'; });
   return out;
 }
@@ -474,28 +474,85 @@ function buildDeskItems() {
     const it = addLyingBook('deskItems', c, e0, e1, [0.4 - i * 0.03, 0.29, th / 2], stackCols[i], 'desk' + i, r, toCam, 100 + i);
     it.entry = deskEntries[2 - i]; y += th;
   }
-  // papers on wing B
-  const papers = ENTRIES.filter(e => e.where === 'paper');
-  const toCamB = norm([CAM[0] - 0.8, 0, CAM[2] - 3.2]);
-  y = Y;
-  papers.slice().reverse().forEach((en, i) => {
-    const a = 1.2 + (r() - 0.5) * 0.35, th = 0.014;
-    const e1 = [Math.sin(a), 0, Math.cos(a)], e0 = [Math.cos(a), 0, -Math.sin(a)];
-    const c = [0.74 + (r() - 0.5) * 0.08, y + th / 2, 3.25 + (r() - 0.5) * 0.12];
-    const box = { c, e: [e0, e1, UP], h: [0.4, 0.55, th / 2] };
-    const tint = i === papers.length - 1 ? PAL.paper : ['#fbf6e8', '#f6f1e4', '#fdf9ee', '#f3eedc'][i % 4];
-    box.color = (k, s) => k === 2 ? tint : '#e2dccb';
-    box.detail = (vis, b, kk) => {
-      if (!vis['21']) return '';
-      let o = '';
-      // title block + text lines on the sheet
-      o += inkLine(facePt(b, 2, 1, -0.75, 0.7), facePt(b, 2, 1, 0.2, 0.7), 1.3, kk + 'tt');
-      for (let j = 0; j < 7; j++) { const v = 0.45 - j * 0.17; o += inkLine(facePt(b, 2, 1, -0.75, v), facePt(b, 2, 1, j === 6 ? 0.1 : 0.72, v), 0.55, kk + 'tx' + j, '#7a7c80'); }
-      return o;
-    };
-    const it = makeItem('deskItems', { kind: 'paper', key: 'pp' + i, box, rest: c, dir: toCamB, sort: 200 + i, dist: 0.4, lift: 0.1, entry: en });
-    y += th + 0.004;
+}
+
+/* ---------- the paper drawer ----------
+   The top drawer of the left cabinet. Hover it and it slides out: each paper stands in it as a folder,
+   coloured by status (teal reading, yellow up next, green finished). Hover a folder to lift it out. */
+const DRAWER = { x: 1.4, z0: 2.95, z1: 3.95, y0: 1.95, y1: 2.88, depth: 1.0, travel: 1.1 };
+const FOLDER_COL = { reading: PAL.teal, next: PAL.yellow, finished: PAL.green };
+const DR = { out: 0, g: null, hitG: null, folders: [], hold: 0, item: { isDrawer: true, kind: 'drawer', layer: 'drawer', out: 0, target: 0 } };
+function buildDrawer() {
+  DR.g = document.createElementNS(SVGNS, 'g'); layers.drawer.appendChild(DR.g);
+  const papers = ENTRIES.filter(e => e.where === 'paper'), n = papers.length;
+  DR.folders = papers.map((en, i) => {
+    const z = DRAWER.z0 + 0.08 + (i + 0.5) * (DRAWER.z1 - DRAWER.z0 - 0.16) / Math.max(n, 1);   // index 0 is furthest back
+    const col = FOLDER_COL[en.status] || PAL.cream;
+    return { kind: 'paper', isFolder: true, key: 'fd' + i, idx: i, entry: en, z, col, tab: [-0.28, 0.02, 0.3][i % 3], out: 0, target: 0,
+             layer: 'drawer', dir: UP, dist: 0.3, lift: 0, rest: [2.0, 2.6, z], box: { base: col, h: [0.4, 0.02, 0.26] } };
   });
+  renderDrawer();
+}
+function drawerBox(x0, x1, y0, y1, z0, z1, col, key, opt) {
+  if (x1 - x0 < 0.006) return '';
+  const b = { c: [(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2], e: [[1, 0, 0], [0, 0, 1], UP], h: [(x1 - x0) / 2, (z1 - z0) / 2, (y1 - y0) / 2] };
+  b.color = typeof col === 'function' ? col : () => col;
+  return renderBox(b, key, opt || { wS: 1.6, wI: 1 });
+}
+const hullPath = pts => { const hp = hull(pts.map(P)); return 'M' + hp.map(p => f1(p[0]) + ',' + f1(p[1])).join('L') + 'Z'; };
+function renderDrawer() {
+  if (!DR.g) return;
+  const k = DR.out, xf = DRAWER.x + DRAWER.travel * k, xb = xf - DRAWER.depth, cx0 = Math.max(xb, DRAWER.x), sc = SHELF.desk;
+  const { y0, y1, z0, z1 } = DRAWER;
+  let o = '', hits = '';
+  if (k > 0.01) {
+    // the dark opening left in the cabinet
+    const face = [[y0, z0 - 0.05], [y0, z1 + 0.05], [y1, z1 + 0.05], [y1, z0 - 0.05]].map(([y, z]) => P([DRAWER.x + 0.003, y, z]));
+    o += `<path d="M${face.map(p => f1(p[0]) + ',' + f1(p[1])).join('L')}Z" fill="#2b302c"/>`;
+    o += drawerBox(cx0, xf, y0, y0 + 0.05, z0, z1, '#d9cfb6', 'dbot');
+    if (xb >= DRAWER.x) o += drawerBox(xb, xb + 0.04, y0, y1 - 0.12, z0, z1, sc[2], 'dback');
+    o += drawerBox(cx0, xf, y0, y1 - 0.12, z0, z0 + 0.04, sc[2], 'dsideL');
+    for (const f of DR.folders) {                                // far to near
+      const lift = 0.42 * Math.max(0, f.out), fy0 = y0 + 0.05 + lift, fy1 = y1 + 0.12 + 0.11 * (DR.folders.length - 1 - f.idx) + lift;   // hanging folders, stepped: each one behind stands a little taller
+      const fx0 = Math.max(xb + 0.07, DRAWER.x), fx1 = xf - 0.07;
+      if (fx1 - fx0 < 0.03) continue;
+      const c = f.col;
+      o += drawerBox(fx0, fx1, fy0, fy1, f.z - 0.02, f.z + 0.02, (kk) => kk === 1 ? c : kk === 2 ? mix(c, '#ffffff', 0.3) : mix(c, '#000000', 0.22), f.key, { wS: 1.3, wI: 0.8 });
+      const tc = (fx0 + fx1) / 2 + f.tab * (fx1 - fx0), tw = 0.14;
+      if (tc - tw > fx0 && tc + tw < fx1) o += drawerBox(tc - tw, tc + tw, fy1, fy1 + 0.13, f.z - 0.02, f.z + 0.02, (kk) => kk === 1 ? PAL.paper : mix(c, '#ffffff', 0.35), f.key + 't', { wS: 1.1, wI: 0.7 });
+      f.rest = [(fx0 + fx1) / 2, fy1 - 0.3, f.z];
+      hits += `<path data-folder="${f.idx}" d="${hullPath([[fx0, fy0, f.z], [fx1, fy0, f.z], [fx1, fy1 + 0.1, f.z], [fx0, fy1 + 0.1, f.z], [fx0, fy1, f.z + 0.03], [fx1, fy1, f.z - 0.03]])}"/>`;
+    }
+    o += drawerBox(cx0, xf, y0, y1 - 0.12, z1 - 0.04, z1, sc[2], 'dsideR');
+    o += drawerBox(xf - 0.05, xf, y0 - 0.02, y1, z0 - 0.05, z1 + 0.05, (kk) => kk === 0 ? sc[0] : kk === 2 ? sc[1] : sc[2], 'dfront', { wS: 2.2, wI: 1.2 });
+    const kn = P([xf + 0.01, (y0 + y1) / 2, (z0 + z1) / 2]);
+    o += `<ellipse cx="${f1(kn[0] + MX)}" cy="${f1(kn[1] + MY)}" rx="5" ry="3.2" fill="${PAL.yellow}"/>` + inkCurve([[kn[0] - 5, kn[1]], [kn[0], kn[1] - 3], [kn[0] + 5, kn[1]], [kn[0], kn[1] + 3]], 1.1, 'dkn', true);
+  }
+  DR.g.innerHTML = o;
+  if (DR.hitG) {
+    const box = [[DRAWER.x, y0, z0 - 0.05], [DRAWER.x, y0, z1 + 0.05], [DRAWER.x, y1, z1 + 0.05], [DRAWER.x, y1, z0 - 0.05],
+                 [xf, y0, z0 - 0.05], [xf, y0, z1 + 0.05], [xf, y1, z1 + 0.05], [xf, y1, z0 - 0.05]];
+    // update the paths in place: replacing them mid-animation would swallow clicks
+    const html = `<path data-drawer="1" d="${hullPath(box)}"/>` + hits;
+    const tmp = document.createElementNS('http://www.w3.org/2000/svg', 'g'); tmp.innerHTML = html;
+    const fresh = [...tmp.children], old = [...DR.hitG.children];
+    if (old.length !== fresh.length) DR.hitG.replaceChildren(...fresh);
+    else fresh.forEach((p, i) => { if (old[i].getAttribute('d') !== p.getAttribute('d')) old[i].setAttribute('d', p.getAttribute('d')); });
+  }
+}
+function tickDrawer(now, dt) {
+  const want = (active && (active.isDrawer || active.isFolder)) || (selected && selected.isFolder);
+  if (want) DR.hold = now;
+  const target = (want || now - DR.hold < 500) ? 1 : 0;
+  let changed = false;
+  if (Math.abs(target - DR.out) > 0.002) { DR.out += (target - DR.out) * (reduceMotion ? 1 : Math.min(1, dt * 6)); changed = true; }
+  else if (DR.out !== target) { DR.out = target; changed = true; }
+  for (const f of DR.folders) {
+    if (Math.abs(f.target - f.out) > 0.002) { f.out += (f.target - f.out) * (reduceMotion ? 1 : Math.min(1, dt * 9)); changed = true; }
+    else if (f.out !== f.target) { f.out = f.target; changed = true; }
+  }
+  if (changed) renderDrawer();
+  return changed || now - DR.hold < 600;
 }
 
 /* ---------- the cat ---------- */
@@ -645,6 +702,7 @@ let active = null, raf = 0, selected = null, busy = false, activeSince = 0;
 function entryHTML(it) {
   const e = it.entry;
   if (it === cat) return window.CAT3D_ON ? `<div class="k">Resident${window.Cat3D && window.Cat3D.state === 'sleep' && !window.Cat3D.busy ? ' · asleep' : ''}</div><div class="t">Margin</div><div class="b">Tap her for a stretch. Click any book and she'll fetch it.</div>` : `<div class="k">Resident</div><div class="t">The cat</div><div class="b">Not a book. Click any book and she'll fetch it.</div>`;
+  if (it.isDrawer) { const n = DR.folders.length; return `<div class="k">Papers</div><div class="t">The paper drawer</div><div class="b">${n ? `${n} paper${n > 1 ? 's' : ''}: teal for reading, yellow for up next, green for finished.` : 'Empty for now.'}</div>`; }
   if (e) return `<div class="k">${esc(e.statusLabel)}</div><div class="t">${esc(e.title)}</div><div class="b">${esc(e.by)}${e.year ? ' · ' + esc(e.year) : ''}</div>${e.note ? `<div class="n">${esc(e.note)}</div>` : ''}`;
   if (it.label) return `<div class="k">On the shelf</div><div class="t">${it.label}</div>`;
   return `<div class="k">Unclaimed spot</div><div class="t">A future read</div><div class="b">Fills in as the library grows.</div>`;
@@ -684,6 +742,7 @@ function tick(now) {
     } else if (it.out !== it.target) { it.out = it.target; renderItem(it); if (it.target === 0) settled.add(it.layer); }
   }
   settled.forEach(resortLayer);
+  if (tickDrawer(now, dt)) moving = true;
   if (fx.bursts.length || fx.dirty) { drawFx(now); moving = true; }
   if (!reduceMotion && !window.CAT3D_ON) {
     cat.t += dt;
@@ -824,17 +883,19 @@ function buildHits() {
     const hp = hull(boxCorners(it.box).map(P));
     o += `<path data-i="${items.indexOf(it)}" d="M${hp.map(p => f1(p[0]) + ',' + f1(p[1])).join('L')}Z"/>`;
   });
-  o += `<path data-cat="1" d=""/>`;
+  o += `<g id="hitDrawer"></g><path data-cat="1" d=""/>`;
   H.innerHTML = o;
   cat.hit = H.querySelector('[data-cat]');
+  DR.hitG = H.querySelector('#hitDrawer'); renderDrawer();
   if (!window.CAT3D_ON) drawCat();
-  const pick = (target) => target.dataset.cat ? cat : (target.dataset.i !== undefined ? items[+target.dataset.i] : null);
+  const pick = (target) => target.dataset.cat ? cat : target.dataset.folder !== undefined ? DR.folders[+target.dataset.folder] : target.dataset.drawer ? DR.item : (target.dataset.i !== undefined ? items[+target.dataset.i] : null);
   H.addEventListener('pointerover', e => { const it = pick(e.target); if (it) setActive(it, e); });
   H.addEventListener('pointermove', e => { if (active) placeCard(e); });
   H.addEventListener('pointerleave', () => setActive(null));
   H.addEventListener('click', e => {
     const it = pick(e.target); if (!it) return;
     if (it === cat) { if (window.CAT3D_ON && window.Cat3D) window.Cat3D.poke(); return; }
+    if (it.isDrawer) return;
     if (e.pointerType === 'touch' && performance.now() - activeSince < 350) return;  // first tap = hover
     fetchBook(it);
   });
@@ -844,12 +905,12 @@ function buildHits() {
 function init() {
   const svg = document.getElementById('svg');
   svg.setAttribute('viewBox', `0 0 ${VW} ${VH}`);
-  for (const n of ['bg', 'wallB', 'wallA', 'desk', 'deskStatic', 'deskItems', 'chairL', 'catL', 'fx', 'hit']) {
+  for (const n of ['bg', 'wallB', 'wallA', 'desk', 'deskStatic', 'drawer', 'deskItems', 'chairL', 'catL', 'fx', 'hit']) {
     const g = document.createElementNS(SVGNS, 'g'); g.id = n === 'hit' ? 'hit' : 'L' + n; svg.appendChild(g); layers[n] = g;
   }
   layers.bg.innerHTML = buildRoom();
   buildWall('B'); buildWall('A');
-  buildDesk(); buildDeskItems();
+  buildDesk(); buildDeskItems(); buildDrawer();
   chair.g = document.createElementNS(SVGNS, 'g'); layers.chairL.appendChild(chair.g); drawChair();
   cat.g = document.createElementNS(SVGNS, 'g'); layers.catL.appendChild(cat.g);
   const shelfBooks = items.filter(it => it.kind === 'book' && it.layer.startsWith('wall'));
