@@ -1,0 +1,15 @@
+/* Shared bits for the Library, Mind map and Writing pages */
+:root { --paper: #F7F5F0; --ink: #1A1A18; --body: #33322E; --mute: #6b6a66; --rule: #DAD6CC;
+        --magenta: #C2185B; --teal: #0F6E77; --cobalt: #2F4BB5; --marigold: #F2A900;
+        --serif: 'Newsreader', Georgia, serif; --sans: 'Inter', system-ui, sans-serif; }
+.sitebar { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+           max-width: 1100px; margin: 0 auto; padding: 18px 24px 0; font-family: var(--sans); font-size: 13px; }
+.sitebar .home { font-family: var(--serif); font-size: 19px; color: var(--ink); text-decoration: none; }
+.sitebar nav { display: flex; gap: 16px; flex-wrap: wrap; }
+.sitebar nav a { color: var(--mute); text-decoration: none; }
+.sitebar nav a:hover, .sitebar nav a[aria-current] { color: var(--ink); }
+.sitebar nav a[aria-current] { text-decoration: underline; text-underline-offset: 4px; }
+.page-off > *:not(.page-off-note):not(.sitebar) { display: none !important; }
+.page-off-note { max-width: 520px; margin: 18vh auto 0; padding: 0 24px; font-family: var(--serif); font-size: 19px; color: var(--body); }
+.page-off-note .k { font-family: var(--sans); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); font-weight: 500; }
+.page-off-note a { color: var(--ink); }

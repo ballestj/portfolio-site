@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing · Jorge D. Ballestero</title>
+<meta name="description" content="Notes and essays by Jorge D. Ballestero, from seedlings to finished pieces.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=3"><link rel="icon" type="image/x-icon" href="assets/favicon.ico?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/pages.css">
+<style>
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--serif); }
+main { max-width: 680px; margin: 0 auto; padding: 40px 24px 80px; }
+h1 { font-weight: 400; font-size: 40px; letter-spacing: -.01em; margin: 0 0 6px; }
+h1 em { color: var(--teal); }
+.lede { font-size: 18px; color: var(--body); margin: 0 0 30px; }
+.stages { display: flex; gap: 14px; flex-wrap: wrap; font-family: var(--sans); font-size: 12px; color: var(--mute); margin: 0 0 30px; }
+.stage { display: inline-flex; align-items: center; gap: 6px; font-family: var(--sans); font-size: 11.5px; color: var(--body); }
+.stage i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.s-seedling i { background: #7fae5a; } .s-note i { background: var(--marigold); } .s-essay i { background: var(--teal); }
+.list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); }
+.list li { border-bottom: 1px solid var(--rule); }
+.list a { display: block; padding: 18px 0; color: inherit; text-decoration: none; }
+.list a:hover h2 { text-decoration: underline; text-underline-offset: 4px; }
+.list h2 { font-weight: 400; font-size: 23px; margin: 6px 0 4px; line-height: 1.2; }
+.list p { margin: 0; color: var(--body); font-size: 16px; }
+.meta { font-family: var(--sans); font-size: 12px; color: var(--mute); display: flex; gap: 12px; align-items: center; }
+.empty { color: var(--mute); font-size: 18px; padding: 30px 0; }
+article h1 { font-size: 36px; line-height: 1.12; margin-top: 10px; }
+article .body { font-size: 19px; line-height: 1.6; color: var(--body); margin-top: 22px; }
+article .body h2, article .body h3 { font-weight: 500; color: var(--ink); }
+article .body blockquote { margin: 0; padding-left: 16px; border-left: 3px solid var(--rule); color: var(--mute); }
+article .body a { color: var(--ink); }
+.back { font-family: var(--sans); font-size: 13px; color: var(--mute); text-decoration: none; }
+.related { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 13px; }
+.related h3 { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); font-weight: 600; margin: 0 0 8px; }
+.related a { display: inline-block; border: 1.5px solid var(--ink); border-radius: 999px; padding: 4px 11px; margin: 0 6px 8px 0; color: var(--ink); text-decoration: none; }
+</style>
+</head>
+<body data-page="writing">
+<div class="sitebar"><a class="home" href="index.html">Jorge D. Ballestero</a><nav><a href="index.html#research">Research</a><a href="index.html#tools">Tools</a><a href="library.html" data-page-link="library">Library</a><a href="thoughts.html" data-page-link="mindmap">Mind map</a><a href="writing.html" aria-current="page" data-page-link="writing">Writing</a></nav></div>
+<main id="main"></main>
+<script src="js/site.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js"></script>
+<script>
+(function () {
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const md = t => (window.marked && window.DOMPurify) ? DOMPurify.sanitize(marked.parse(String(t || '')), { FORBID_TAGS: ['style', 'form', 'input'], FORBID_ATTR: ['style'] }) : '<p>' + esc(t) + '</p>';
+  const STAGES = { seedling: 'Seedling', note: 'Note', essay: 'Essay' };
+  const stageTag = s => `<span class="stage s-${esc(s)}"><i></i>${esc(STAGES[s] || s || '')}</span>`;
+  const fmt = d => { const t = new Date(d + 'T12:00:00'); return isNaN(t) ? esc(d) : t.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }); };
+  const main = document.getElementById('main');
+  Promise.all([
+    fetch('data/writing.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => ({ posts: [] })),
+    fetch('data/thoughts.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => ({ nodes: [] })),
+    fetch('data/library.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => ({ items: [] })),
+    window.siteSettings
+  ]).then(([wr, th, lib, st]) => {
+    const pages = (st && st.pages) || {};
+    const posts = (wr.posts || []).filter(p => p && p.slug && !p.draft).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    const nodes = {}; (th.nodes || []).forEach(n => nodes[n.id] = n);
+    const books = {}; (lib.items || []).forEach(b => books[b.id] = b);
+    function list() {
+      document.title = 'Writing · Jorge D. Ballestero';
+      main.innerHTML = `<h1><em>Writing</em></h1><p class="lede">Thinking out loud. Some of these are seedlings, a few lines I'm still turning over; some grow into notes; a few become essays.</p>
+        <div class="stages">${stageTag('seedling')}${stageTag('note')}${stageTag('essay')}</div>
+        ${posts.length ? `<ul class="list">${posts.map(p => `<li><a href="#${encodeURIComponent(p.slug)}"><div class="meta">${stageTag(p.stage)}<span>${fmt(p.date)}</span></div><h2>${esc(p.title)}</h2>${p.summary ? `<p>${esc(p.summary)}</p>` : ''}</a></li>`).join('')}</ul>`
+          : `<p class="empty">Nothing here yet. The first pieces are on their way.</p>`}`;
+      window.scrollTo(0, 0);
+    }
+    function show(p) {
+      document.title = p.title + ' · Jorge D. Ballestero';
+      const rel = [];
+      if (pages.mindmap !== false) (p.thoughts || []).forEach(id => { const n = nodes[id]; if (n) rel.push(`<a href="thoughts.html#${encodeURIComponent(id)}">${esc(n.title || (books[n.book] || {}).title || id)}</a>`); });
+      if (pages.library !== false) (p.books || []).forEach(id => { const b = books[id]; if (b) rel.push(`<a href="library.html">📖 ${esc(b.title)}</a>`); });
+      main.innerHTML = `<a class="back" href="#">← All writing</a><article><div class="meta" style="margin-top:22px">${stageTag(p.stage)}<span>${fmt(p.date)}</span></div><h1>${esc(p.title)}</h1><div class="body">${md(p.body)}</div>
+        ${rel.length ? `<div class="related"><h3>Connects to</h3>${rel.join('')}</div>` : ''}</article>`;
+      window.scrollTo(0, 0);
+    }
+    function route() { const slug = decodeURIComponent(location.hash.slice(1)); const p = posts.find(x => x.slug === slug); p ? show(p) : list(); }
+    addEventListener('hashchange', route); route();
+  });
+})();
+</script>
+</body>
+</html>

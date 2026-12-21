@@ -1,0 +1,332 @@
+{
+  "themes": [
+    {
+      "id": "ai",
+      "name": "Beliefs about AI",
+      "color": "#0F6E77"
+    },
+    {
+      "id": "io",
+      "name": "Behavioral IO",
+      "color": "#2F4BB5"
+    },
+    {
+      "id": "ref",
+      "name": "Reference points",
+      "color": "#C2185B"
+    },
+    {
+      "id": "clim",
+      "name": "Climate & development",
+      "color": "#B57F00"
+    },
+    {
+      "id": "nat",
+      "name": "Nature & reciprocity",
+      "color": "#5E7F6A"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "t1",
+      "type": "thought",
+      "theme": "ai",
+      "title": "Do people generalize from one AI success the way they would from a person’s?",
+      "date": "Nov 2026",
+      "body": "Placeholder: write this in Pages CMS.",
+      "meta": "",
+      "url": "",
+      "book": "",
+      "post": ""
+    },
+    {
+      "id": "t2",
+      "type": "thought",
+      "theme": "ai",
+      "title": "Demos as signals: which tasks do firms choose to show off?",
+      "date": "Dec 2026",
+      "body": "Placeholder: write this in Pages CMS.",
+      "meta": "",
+      "url": "",
+      "book": "",
+      "post": ""
+    },
+    {
+      "id": "n1",
+      "type": "note",
+      "theme": "ai",
+      "title": "Notes on the human generalization function",
+      "date": "Dec 2026",
+      "body": "Placeholder: write this in Pages CMS.",
+      "meta": "",
+      "url": "",
+      "book": "",
+      "post": ""
+    },
+    {
+      "id": "w1",
+      "type": "work",
+      "theme": "ai",
+      "title": "Beliefs and Generalization in the Evaluation of AI",
+      "meta": "Work in progress",
+      "body": "Placeholder: write this in Pages CMS.",
+      "url": "index.html#research",
+      "date": "",
+      "book": "",
+      "post": ""
+    },
+    {
+      "id": "w2",
+      "type": "work",
+      "theme": "ai",
+      "title": "Open tools for experiments with language models",
+      "meta": "Coming soon",
+      "body": "Placeholder: write this in Pages CMS.",
+      "url": "index.html#tools",
+      "date": "",
+      "book": "",
+      "post": ""
+    },
+    {
+      "id": "r1",
+      "type": "reading",
+      "theme": "ai",
+      "book": "co-intelligence",
+      "title": "",
+      "date": "",
+      "meta": "",
+      "body": "",
+      "url": "",
+      "post": ""
+    },
+    {
+      "id": "r2",
+      "type": "reading",
+      "theme": "ai",
+      "book": "vafa-2024",
+      "title": "",
+      "date": "",
+      "meta": "",
+      "body": "",
+      "url": "",
+      "post": ""
+    },
+    {
+      "id": "t3",
+      "type": "thought",
+      "theme": "io",
+      "title": "When does competition correct consumers’ beliefs, and when does it exploit them?",
+      "date": "Dec 2026",
+      "body": "Placeholder: write this in Pages CMS.",
+      "meta": "",
+      "url": "",
+      "book": "",
+      "post": ""
+    },
+    {
+      "id": "n2",
+      "type": "note",
+      "theme": "io",
+      "title": "Reading behavioral IO, week one",
+      "date": "Dec 2026",
+      "body": "Placeholder: write this in Pages CMS.",
+      "meta": "",
+      "url": "",
+      "book": "",
+      "post": ""
+    },
+    {
+      "id": "r3",
+      "type": "reading",
+      "theme": "io",
+      "book": "ellison-2006",
+      "title": "",
+      "date": "",
+      "meta": "",
+      "body": "",
+      "url": "",
+      "post": ""
+    },
+    {
+      "id": "r4",
+      "type": "reading",
+      "theme": "io",
+      "book": "gabaix-laibson-2006",
+      "title": "",
+      "date": "",
+      "meta": "",
+      "body": "",
+      "url": "",
+      "post": ""
+    },
+    {
+      "id": "t4",
+      "type": "thought",
+      "theme": "ref",
+      "title": "Why the first option you see sets the bar for the rest",
+      "date": "2025",
+      "body": "Placeholder: write this in Pages CMS.",
+      "meta": "",
+      "url": "",
+      "book": "",
+      "post": ""
+    },
+    {
+      "id": "w3",
+      "type": "work",
+      "theme": "ref",
+      "title": "Anchoring and Reference Dependence in Sequential Evaluation",
+      "meta": "Theory note, 2025",
+      "body": "Placeholder: write this in Pages CMS.",
+      "url": "anchoring-analysis.html",
+      "date": "",
+      "book": "",
+      "post": ""
+    },
+    {
+      "id": "w4",
+      "type": "work",
+      "theme": "clim",
+      "title": "Climate Vulnerability and Sovereign Debt in Small Island States",
+      "meta": "Senior thesis, 2026",
+      "body": "Placeholder: write this in Pages CMS.",
+      "url": "climate-sids-debt.html",
+      "date": "",
+      "book": "",
+      "post": ""
+    },
+    {
+      "id": "t5",
+      "type": "thought",
+      "theme": "clim",
+      "title": "Is climate risk priced like a belief?",
+      "date": "2026",
+      "body": "Placeholder: write this in Pages CMS.",
+      "meta": "",
+      "url": "",
+      "book": "",
+      "post": ""
+    },
+    {
+      "id": "r5",
+      "type": "reading",
+      "theme": "nat",
+      "book": "braiding-sweetgrass",
+      "title": "",
+      "date": "",
+      "meta": "",
+      "body": "",
+      "url": "",
+      "post": ""
+    },
+    {
+      "id": "t6",
+      "type": "thought",
+      "theme": "nat",
+      "title": "Reciprocity as an economic idea",
+      "date": "2026",
+      "body": "Placeholder: write this in Pages CMS.",
+      "meta": "",
+      "url": "",
+      "book": "",
+      "post": ""
+    }
+  ],
+  "links": [
+    {
+      "from": "t1",
+      "to": "w1",
+      "kind": "grew into"
+    },
+    {
+      "from": "r2",
+      "to": "t1",
+      "kind": "sparked"
+    },
+    {
+      "from": "r2",
+      "to": "w1",
+      "kind": "builds on"
+    },
+    {
+      "from": "t1",
+      "to": "n1",
+      "kind": "grew into"
+    },
+    {
+      "from": "n1",
+      "to": "w1",
+      "kind": "feeds"
+    },
+    {
+      "from": "r1",
+      "to": "t1",
+      "kind": "sparked"
+    },
+    {
+      "from": "w2",
+      "to": "w1",
+      "kind": "supports"
+    },
+    {
+      "from": "t2",
+      "to": "t3",
+      "kind": "bridge"
+    },
+    {
+      "from": "t2",
+      "to": "w1",
+      "kind": "extends"
+    },
+    {
+      "from": "t3",
+      "to": "r3",
+      "kind": "reading"
+    },
+    {
+      "from": "t3",
+      "to": "r4",
+      "kind": "reading"
+    },
+    {
+      "from": "n2",
+      "to": "r3",
+      "kind": "about"
+    },
+    {
+      "from": "n2",
+      "to": "t3",
+      "kind": "asks"
+    },
+    {
+      "from": "t4",
+      "to": "w3",
+      "kind": "grew into"
+    },
+    {
+      "from": "t4",
+      "to": "t1",
+      "kind": "bridge"
+    },
+    {
+      "from": "w4",
+      "to": "t5",
+      "kind": "raised"
+    },
+    {
+      "from": "t5",
+      "to": "t3",
+      "kind": "bridge"
+    },
+    {
+      "from": "r5",
+      "to": "t6",
+      "kind": "sparked"
+    },
+    {
+      "from": "t6",
+      "to": "w4",
+      "kind": "bridge"
+    }
+  ]
+}
