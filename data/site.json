@@ -2,6 +2,6 @@
   "pages": {
     "library": true,
     "mindmap": true,
-    "writing": true
+    "writing": false
   }
 }
