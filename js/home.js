@@ -23,7 +23,7 @@
     if ($('tools_note')) { if (h.tools_note) $('tools_note').innerHTML = inline(h.tools_note); else $('tools_note').remove(); }
     if (Array.isArray(h.positions) && $('positions')) $('positions').innerHTML = h.positions.filter(p => p && (p.role || p.text)).map(p =>
       `<span class="yr">${esc(p.years)}</span><span><strong>${esc(p.role)}</strong>${p.text ? (/^(to |with )/i.test(p.text) ? ' ' : ', ') + inline(p.text) : ''}</span>`).join('');
-    if (h.education && $('education')) $('education').innerHTML = String(h.education).split(/\n+/).map(l => l.trim()).filter(Boolean).map(l => `<p>${inline(l)}</p>`).join('');
+    if (h.education && $('education')) $('education').innerHTML = (Array.isArray(h.education) ? h.education : String(h.education).split(/\n+/)).map(String).map(l => l.trim()).filter(Boolean).map(l => `<p>${inline(l)}</p>`).join('');
     document.querySelectorAll('.main a[href^="https://"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
   }).catch(() => {});
 })();

@@ -58,5 +58,8 @@
       "text": "to [Ricardo Pommer Muñoz](https://pommermunoz.io), *Columbia University*. Experiments on decisions under uncertainty."
     }
   ],
-  "education": "BA Economics | Columbia, 2026. Magna cum laude, Phi Beta Kappa.BA Political Philosophy | Sciences Po Paris, 2026."
+  "education": [
+    "BA Economics | Columbia, 2026. Magna cum laude, Phi Beta Kappa.",
+    "BA Political Philosophy | Sciences Po Paris, 2026."
+  ]
 }
